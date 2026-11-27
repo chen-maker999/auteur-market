@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "version": "1",
+  "updatedAt": "2026-11-27",
+  "entries": [
+    {
+      "id": "minimax-h3-ref2va",
+      "kind": "video",
+      "name": "MiniMax H3 参考图生视频（开源权重）",
+      "summary": "给几张参考图（人物、场景）生成带声音的视频；在 ComfyUI 里原生支持。",
+      "description": "MiniMax H3 的开源权重，由 Comfy-Org 整理成 ComfyUI 能直接读的文件。这一项是“参考图生视频”（ref2va）那一套。\n官方文档说开源权重的目标画面约 100 万像素（短边 768）、24 帧每秒。\n扩散模型有六种精度可选：越大画质越接近原版，越小越省显存和磁盘。官方模型页建议：能用 CUDA 13（cu130）的 PyTorch 就优先选 int8_convrot，用不了再选 fp8。\n官方页面没有给出显存要求，各版本要多少显存以官方页面为准。",
+      "version": "1",
+      "publisher": "MiniMax · Comfy-Org",
+      "source": { "name": "Hugging Face · Comfy-Org/MiniMax-H3", "url": "https://huggingface.co/Comfy-Org/MiniMax-H3" },
+      "license": {
+        "name": "MiniMax H3 Community License",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE",
+        "commercial": "本地生成的内容要商用，需要另购 MiniMax 商用授权（官方文档写明 Comfy 是唯一官方经销商；在 Comfy Cloud 上生成的已含商用权）。"
+      },
+      "homepage": "https://docs.comfy.org/tutorials/video/minimax/minimax-h3",
+      "images": [
+        { "url": "https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_minimax_h3_r2v-1.webp", "source": "https://huggingface.co/Comfy-Org/MiniMax-H3", "caption": "官方参考图生视频模板的预览图" }
+      ],
+      "tags": ["参考图", "带声音", "ComfyUI"],
+      "verified": "2026-11-27 从 Hugging Face 接口逐个核对了文件名、字节数与 SHA-256；许可、商用限制与 ComfyUI 最低版本取自官方文档与模型页。",
+      "install": {
+        "runtime": "comfyui",
+        "steps": [
+          "在 ComfyUI 里打开“模板库 → 视频”，选官方模板 video_minimax_h3_r2v，确认能出片。",
+          "在“设置 → 模型接入”用 ComfyUI 预设连上这台 ComfyUI，把模板导出的 API 格式工作流粘进去。"
+        ]
+      },
+      "variants": [
+        {
+          "id": "pruned-w6a8", "name": "精简 w6a8", "summary": "最小的一档，最省显存和磁盘。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "官方页面没有给出显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_ref2va_pruned_w6a8.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_ref2va_pruned_w6a8.safetensors" }, "bytes": 15983746636, "sha256": "ece96bbbce76670ec782de84acc888fd9d9b210bd2ab97c1957b39896734f9f1" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "pruned-int8", "name": "精简 int8", "summary": "官方模型页建议：能用 CUDA 13（cu130）的 PyTorch 时优先选 int8_convrot。", "recommended": true,
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "gpu": "nvidia", "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "int8_convrot 要 CUDA 13（cu130）的 PyTorch（官方模型页说明）；显存要求官方页面没有给出，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors" }, "bytes": 20970379616, "sha256": "9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "pruned-fp8", "name": "精简 fp8", "summary": "官方模型页说明：只有用不了 int8_convrot 时才选 fp8。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "官方页面没有给出显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_ref2va_pruned_fp8_scaled.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_ref2va_pruned_fp8_scaled.safetensors" }, "bytes": 20958205608, "sha256": "f86f2f79ebd2d76eb8eeb46091e83982e6ff51d255747e7b16e92834b392b8e9" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "pruned-bf16", "name": "精简 bf16", "summary": "精简结构、不量化。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "官方页面没有给出显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_ref2va_pruned_bf16.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_ref2va_pruned_bf16.safetensors" }, "bytes": 40225724176, "sha256": "37c0da793e20ca735272ec2be655f08a2e10f97a3ec8fdfb40f5b39a736ed6fe" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "int8", "name": "完整 int8", "summary": "完整结构，int8_convrot 量化。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "gpu": "nvidia", "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "int8_convrot 要 CUDA 13（cu130）的 PyTorch（官方模型页说明）；显存要求官方页面没有给出，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_ref2va_int8_convrot.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_ref2va_int8_convrot.safetensors" }, "bytes": 34038894550, "sha256": "9eef934046a0671bc8a5daf87100705e1478419c574cfde70c50fbe6885f76a9" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "bf16", "name": "完整 bf16", "summary": "完整结构、不量化，最大的一档；文本编码器也用 bf16。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "官方页面没有给出显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_ref2va_bf16.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_ref2va_bf16.safetensors" }, "bytes": 66280487368, "sha256": "e32c54c1a7b4f5f397f195cea267ccb18806303bb665678c4bee60953bdf3026" },
+            { "name": "qwen3vl_32b_minimax_h3_bf16.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors" }, "bytes": 51506295256, "sha256": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minimax-h3-fl2va",
+      "kind": "video",
+      "name": "MiniMax H3 首尾帧生视频（开源权重）",
+      "summary": "给首帧和尾帧生成中间的带声音视频；在 ComfyUI 里原生支持。",
+      "description": "MiniMax H3 的开源权重里“首尾帧生视频”（fl2va）那一套，文件结构与参考图生视频那一套相同（文本编码器、VAE 两套共用）。\n扩散模型有六种精度可选。官方模型页建议：能用 CUDA 13（cu130）的 PyTorch 就优先选 int8_convrot，用不了再选 fp8。\n官方页面没有给出显存要求，各版本要多少显存以官方页面为准。",
+      "version": "1",
+      "publisher": "MiniMax · Comfy-Org",
+      "source": { "name": "Hugging Face · Comfy-Org/MiniMax-H3", "url": "https://huggingface.co/Comfy-Org/MiniMax-H3" },
+      "license": {
+        "name": "MiniMax H3 Community License",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE",
+        "commercial": "本地生成的内容要商用，需要另购 MiniMax 商用授权（官方文档写明 Comfy 是唯一官方经销商；在 Comfy Cloud 上生成的已含商用权）。"
+      },
+      "homepage": "https://docs.comfy.org/tutorials/video/minimax/minimax-h3",
+      "images": [],
+      "tags": ["首尾帧", "带声音", "ComfyUI"],
+      "verified": "2026-11-27 从 Hugging Face 接口逐个核对了文件名、字节数与 SHA-256；许可、商用限制与 ComfyUI 最低版本取自官方文档与模型页。官方页面上没有找到这一套专门的预览图。",
+      "install": {
+        "runtime": "comfyui",
+        "steps": [
+          "在 ComfyUI 里换用首尾帧的扩散模型文件，确认能出片。",
+          "在“设置 → 模型接入”用 ComfyUI 预设连上这台 ComfyUI，把导出的 API 格式工作流粘进去。"
+        ]
+      },
+      "variants": [
+        {
+          "id": "pruned-w6a8", "name": "精简 w6a8", "summary": "最小的一档，最省显存和磁盘。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "官方页面没有给出显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_fl2va_pruned_w6a8.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_fl2va_pruned_w6a8.safetensors" }, "bytes": 15983746636, "sha256": "ac746a2e41628ab25afd44d2b22a7fab8d7e66cd07a01bf89ed9d74b0d3f0c35" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "pruned-int8", "name": "精简 int8", "summary": "官方模型页建议：能用 CUDA 13（cu130）的 PyTorch 时优先选 int8_convrot。", "recommended": true,
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "gpu": "nvidia", "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "int8_convrot 要 CUDA 13（cu130）的 PyTorch（官方模型页说明）；显存要求官方页面没有给出，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors" }, "bytes": 20970379616, "sha256": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "pruned-fp8", "name": "精简 fp8", "summary": "官方模型页说明：只有用不了 int8_convrot 时才选 fp8。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "官方页面没有给出显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_fl2va_pruned_fp8_scaled.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_fl2va_pruned_fp8_scaled.safetensors" }, "bytes": 20958205608, "sha256": "12944c1f7791637e7de12208aef04da82bd26b95271b1b47d817364315ade993" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "pruned-bf16", "name": "精简 bf16", "summary": "精简结构、不量化。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "官方页面没有给出显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_fl2va_pruned_bf16.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_fl2va_pruned_bf16.safetensors" }, "bytes": 40225724176, "sha256": "a32572fb90b5508b201ec7c2eddcc184b13ddfd3c6f6d2cf06a0b46535d541b4" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "int8", "name": "完整 int8", "summary": "完整结构，int8_convrot 量化。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "gpu": "nvidia", "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "int8_convrot 要 CUDA 13（cu130）的 PyTorch（官方模型页说明）；显存要求官方页面没有给出，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_fl2va_int8_convrot.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_fl2va_int8_convrot.safetensors" }, "bytes": 34038892334, "sha256": "7ad4c73e6e378b822ffd1629f27f632d3787d95f5e468e3af958f98c58df96a5" },
+            { "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" }, "bytes": 15687142551, "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        },
+        {
+          "id": "bf16", "name": "完整 bf16", "summary": "完整结构、不量化，最大的一档；文本编码器也用 bf16。",
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI", "minVersion": "0.30.0" }, "note": "官方页面没有给出显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "minimax_h3_fl2va_bf16.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "diffusion_models/minimax_h3_fl2va_bf16.safetensors" }, "bytes": 66280487368, "sha256": "907d4add438438ec1544f5240c3b38532ed934fe6be75677a6bbda2a6fdd6182" },
+            { "name": "qwen3vl_32b_minimax_h3_bf16.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors" }, "bytes": 51506295256, "sha256": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d" },
+            { "name": "minimax_h3_video_vae_fp16.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_video_vae_fp16.safetensors" }, "bytes": 5207808496, "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522" },
+            { "name": "minimax_h3_audio_vae_fp32.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/MiniMax-H3", "path": "vae/minimax_h3_audio_vae_fp32.safetensors" }, "bytes": 605254808, "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wan22-ti2v-5b",
+      "kind": "video",
+      "name": "Wan 2.2 TI2V 5B 图生视频",
+      "summary": "首帧图生视频 / 文生视频，约 720p、24 帧每秒；应用里有现成的工作流模板。",
+      "description": "Wan 2.2 的 5B 模型，ComfyUI 核心节点就能跑，应用里登记好的“Colab · ComfyUI 视频”预设与工作流模板用的就是这一套文件。\n官方教程原话：5B 借助 ComfyUI 自带的显存卸载，8GB 显存就能跑；显存够的话可以试约 720p。",
+      "version": "1",
+      "publisher": "Wan · Comfy-Org",
+      "source": { "name": "Hugging Face · Comfy-Org/Wan-2.2", "url": "https://huggingface.co/Comfy-Org/Wan-2.2" },
+      "license": { "name": "Apache-2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0", "commercial": "官方教程说明 Wan 2.2 系列按 Apache 2.0 开源、支持商用；要保留原版权声明与许可文本。" },
+      "homepage": "https://docs.comfy.org/tutorials/video/wan/wan2_2",
+      "images": [
+        { "url": "https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_5B_ti2v-1.webp", "source": "https://docs.comfy.org/tutorials/video/wan/wan2_2", "caption": "官方 5B 工作流模板的预览图" }
+      ],
+      "tags": ["首帧", "720p", "ComfyUI", "有现成模板"],
+      "verified": "2026-11-27 从 Hugging Face 接口核对了文件名、字节数与 SHA-256；显存说法与许可取自官方教程；与仓库里的 tools/colab/workflows/wan2.2-ti2v-5b-i2v.json 用的是同一套文件。",
+      "install": {
+        "runtime": "comfyui",
+        "preset": "colab-comfyui",
+        "template": "wan2.2-ti2v-5b-i2v",
+        "steps": [
+          "装在 Colab 上：用“设置 → 模型接入”里的“Colab · ComfyUI 视频”预设，选“Wan 2.2 TI2V 5B · 图生视频”。",
+          "装在本机或服务器上：用 ComfyUI 预设连上那台 ComfyUI，工作流用仓库里的 tools/colab/workflows/wan2.2-ti2v-5b-i2v.json。"
+        ]
+      },
+      "variants": [
+        {
+          "id": "fp16", "name": "fp16", "summary": "官方模板用的那一套。", "recommended": true,
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "vramGb": 8, "runtime": { "name": "ComfyUI" }, "note": "官方教程原话：5B “should fit well on 8GB vram with the ComfyUI native offloading”。" },
+          "files": [
+            { "name": "wan2.2_ti2v_5B_fp16.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/Wan-2.2", "path": "split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors" }, "bytes": 9999658848, "sha256": "456f901338bd9eadbded3828b819109a9b68e8a525ca5cf8d0049a69fcfeca1e" },
+            { "name": "wan2.2_vae.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/Wan-2.2", "path": "split_files/vae/wan2.2_vae.safetensors" }, "bytes": 1409400960, "sha256": "e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156" },
+            { "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/Wan-2.1", "path": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" }, "bytes": 6735906897, "sha256": "c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wan22-i2v-14b-flf2v",
+      "kind": "video",
+      "name": "Wan 2.2 I2V 14B 首尾帧（四步 LoRA）",
+      "summary": "给首帧和尾帧生成视频，约 480p、16 帧每秒，四步加速；应用里有现成的工作流模板。",
+      "description": "Wan 2.2 的 14B 图生视频，高噪 / 低噪两个专家模型（fp8）加 lightx2v 四步加速 LoRA。应用里的“Wan 2.2 14B · 首尾帧”预设与工作流模板用的就是这一套文件。\n官方教程的模板默认尺寸偏小以省资源，显存够可以到约 720p。官方没有给出 14B 的显存要求，以官方页面为准。",
+      "version": "1",
+      "publisher": "Wan · Comfy-Org",
+      "source": { "name": "Hugging Face · Comfy-Org/Wan-2.2", "url": "https://huggingface.co/Comfy-Org/Wan-2.2" },
+      "license": { "name": "Apache-2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0", "commercial": "官方教程说明 Wan 2.2 系列按 Apache 2.0 开源、支持商用；要保留原版权声明与许可文本。" },
+      "homepage": "https://docs.comfy.org/tutorials/video/wan/wan2_2",
+      "images": [
+        { "url": "https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_14B_flf2v-1.webp", "source": "https://docs.comfy.org/tutorials/video/wan/wan2_2", "caption": "官方首尾帧工作流模板的预览图" }
+      ],
+      "tags": ["首尾帧", "480p", "ComfyUI", "有现成模板"],
+      "verified": "2026-11-27 从 Hugging Face 接口核对了文件名、字节数与 SHA-256；许可取自官方教程；与仓库里的 tools/colab/workflows/wan2.2-i2v-14b-flf2v.json 用的是同一套文件。",
+      "install": {
+        "runtime": "comfyui",
+        "preset": "colab-comfyui",
+        "template": "wan2.2-i2v-14b-flf2v",
+        "steps": [
+          "装在 Colab 上：用“设置 → 模型接入”里的“Colab · ComfyUI 视频”预设，选“Wan 2.2 14B · 首尾帧”。",
+          "装在本机或服务器上：用 ComfyUI 预设连上那台 ComfyUI，工作流用仓库里的 tools/colab/workflows/wan2.2-i2v-14b-flf2v.json。"
+        ]
+      },
+      "variants": [
+        {
+          "id": "fp8-4step", "name": "fp8 + 四步 LoRA", "summary": "官方模板用的那一套。", "recommended": true,
+          "targets": ["local", "ssh", "colab"],
+          "requires": { "runtime": { "name": "ComfyUI" }, "note": "官方没有给出 14B 的显存要求，以官方页面为准。" },
+          "files": [
+            { "name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/Wan-2.2", "path": "split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors" }, "bytes": 14294742832, "sha256": "6122e79d55e0f235698d11d657f3b196c5273c830da00b2b013c5a048d5e6a42" },
+            { "name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors", "dir": "diffusion_models", "hf": { "repo": "Comfy-Org/Wan-2.2", "path": "split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors" }, "bytes": 14294742832, "sha256": "5471a457b6ac404202a5fbe6c11595a3d5641fc766b00f38763f72303fffc21e" },
+            { "name": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors", "dir": "loras", "hf": { "repo": "Comfy-Org/Wan-2.2", "path": "split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors" }, "bytes": 1226977424, "sha256": "d176c808d6fc461999b68e321efcb7501b20b8c3797523ed0df14f7d1deff11e" },
+            { "name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors", "dir": "loras", "hf": { "repo": "Comfy-Org/Wan-2.2", "path": "split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors" }, "bytes": 1226977424, "sha256": "024f21de095bc8fad9809ded3e9e49a2e170dcf27075da8145ba7d60d8aab7f9" },
+            { "name": "wan_2.1_vae.safetensors", "dir": "vae", "hf": { "repo": "Comfy-Org/Wan-2.2", "path": "split_files/vae/wan_2.1_vae.safetensors" }, "bytes": 253815318, "sha256": "2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b" },
+            { "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "dir": "text_encoders", "hf": { "repo": "Comfy-Org/Wan-2.1", "path": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" }, "bytes": 6735906897, "sha256": "c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68" }
+          ]
+        }
+      ]
+    },
+    { "id": "skill-one-pager", "kind": "skill", "builtin": true, "name": "一页纸故事", "summary": "把一句话想法扩成一页纸故事，含一句话主线、场次、人物、线索表和结尾含义", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["故事"], "install": { "runtime": "skill", "skillId": "one-pager", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-scene-breakdown", "kind": "skill", "builtin": true, "name": "场次拆解", "summary": "把故事拆成场次，逐场写清谁要什么、谁挡着、转折和因果桥", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["故事"], "install": { "runtime": "skill", "skillId": "scene-breakdown", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-causality-check", "kind": "skill", "builtin": true, "name": "因果检查", "summary": "检查场与场之间的因果，以及线索的埋与收，只报告问题和证据", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["故事", "检查"], "install": { "runtime": "skill", "skillId": "causality-check", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-segment-writing", "kind": "skill", "builtin": true, "name": "镜头与片段写法", "summary": "先写节拍，再逐拍设计镜头（功能、景别、机位、开场画面、一个动作），镜头按视频模型装进片段", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["分镜"], "install": { "runtime": "skill", "skillId": "segment-writing", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-dialogue-polish", "kind": "skill", "builtin": true, "name": "台词打磨", "summary": "对照人物说话方式检查台词，只改不合人设的句子", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["分镜", "台词"], "install": { "runtime": "skill", "skillId": "dialogue-polish", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-micro-expression", "kind": "skill", "builtin": true, "name": "微表情写法", "summary": "按时间轴写表演镜里可见的物理动作，不写心理词", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["分镜", "表演"], "install": { "runtime": "skill", "skillId": "micro-expression", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-pacing-fix", "kind": "skill", "builtin": true, "name": "节奏调整", "summary": "对照参考片的镜头表，调整镜头时长与切点", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["剪辑"], "install": { "runtime": "skill", "skillId": "pacing-fix", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-cold-read", "kind": "skill", "builtin": true, "name": "冷读五问", "summary": "扮演没看过任何材料的观众，回答五个问题，只报告理解情况，不打分", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["审片"], "install": { "runtime": "skill", "skillId": "cold-read", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-retro", "kind": "skill", "builtin": true, "name": "被否复盘", "summary": "一次被否之后找出原因，写成可检查的经验规则", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["审片", "复盘"], "install": { "runtime": "skill", "skillId": "retro", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] },
+    { "id": "skill-title-cover", "kind": "skill", "builtin": true, "name": "标题与封面", "summary": "给出标题候选和封面方案，封面不抛出结果", "version": "1", "publisher": "Auteur", "source": { "name": "应用自带" }, "license": { "name": "随应用" }, "tags": ["发布"], "install": { "runtime": "skill", "skillId": "title-cover", "steps": ["应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"] }, "variants": [] }
+  ]
+}
