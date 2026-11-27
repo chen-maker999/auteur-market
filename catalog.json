@@ -1,8 +1,627 @@
 {
-  "schema": 2,
-  "version": "2",
+  "schema": 3,
+  "version": "3",
   "updatedAt": "2026-11-27",
   "entries": [
+    {
+      "id": "ollama-qwen3.8",
+      "kind": "chat",
+      "name": "Qwen3.8 27B（通义千问）",
+      "summary": "通义千问 3.8，27B 稠密模型，能看图、能调用工具；用 Ollama 在本机跑，4 位版 18GB。",
+      "description": "Qwen3.8-27B：官方模型卡写“带视觉编码器的因果语言模型”，语言模型 27B 参数，原生上下文 262,144（可扩展到约 100 万）。Hugging Face 接口查到的参数总数约 27.8B（含视觉部分）。\n能看图、能调用工具：在本应用里导演、执行、看图看片都能排。\nOllama 上有 4 位（18GB）、8 位（30GB）和不量化的 16 位（56GB）三档。显存要求官方页面没写，以官方页面为准。",
+      "version": "1",
+      "publisher": "Qwen（通义千问）",
+      "source": {
+        "name": "Ollama 模型库 · qwen3.8",
+        "url": "https://ollama.com/library/qwen3.8"
+      },
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+      },
+      "homepage": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/ollama-qwen3.8.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
+      "tags": [
+        "Ollama",
+        "本地运行",
+        "能看图",
+        "能调用工具",
+        "稠密 27B"
+      ],
+      "install": {
+        "runtime": "ollama",
+        "steps": [
+          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
+          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
+          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。",
+          "接入后到“设置 → 模型排班”把它排成导演、执行或看图看片。"
+        ]
+      },
+      "caps": {
+        "vision": true,
+        "tools": true
+      },
+      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和 vision / tools 能力标记；参数量、上下文与能看图取自 Hugging Face 官方模型卡与接口（Qwen/Qwen3.8-27B，pipeline 为 image-text-to-text）；许可取自模型页标签。显存要求官方页面没写，以官方页面为准。",
+      "variants": [],
+      "pulls": [
+        {
+          "id": "27b-q4",
+          "name": "27B · 4 位",
+          "tag": "qwen3.8:27b-q4_K_M",
+          "size": "18GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "recommended": true
+        },
+        {
+          "id": "27b-q8",
+          "name": "27B · 8 位",
+          "tag": "qwen3.8:27b-q8_0",
+          "size": "30GB",
+          "context": "256K",
+          "quant": "8 位（q8_0）"
+        },
+        {
+          "id": "27b-bf16",
+          "name": "27B · 16 位",
+          "tag": "qwen3.8:27b-bf16",
+          "size": "56GB",
+          "context": "256K",
+          "quant": "16 位（bf16，不量化）"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "ollama-qwen3.6",
+      "kind": "chat",
+      "name": "Qwen3.6（通义千问）· 27B / 35B-A3B",
+      "summary": "通义千问 3.6：27B 稠密与 35B-A3B 混合专家两种，能看图、能调用工具；用 Ollama 在本机跑。",
+      "description": "Qwen3.6-27B：稠密模型，官方模型卡写语言模型 27B 参数。Qwen3.6-35B-A3B：混合专家模型，官方模型卡写“总共 35B、激活 3B”（256 个专家，每个词激活 8 个路由专家加 1 个共享专家）；Hugging Face 接口查到的参数总数约 36.0B（含视觉部分）。两者都带视觉编码器，原生上下文 262,144。\n混合专家版每个词只用到约 3B 参数，但 35B 的权重都要装进显存或内存，所以文件比 27B 还大。\n能看图、能调用工具：在本应用里导演、执行、看图看片都能排。显存要求官方页面没写，以官方页面为准。",
+      "version": "1",
+      "publisher": "Qwen（通义千问）",
+      "source": {
+        "name": "Ollama 模型库 · qwen3.6",
+        "url": "https://ollama.com/library/qwen3.6"
+      },
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE"
+      },
+      "homepage": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/ollama-qwen3.6.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
+      "tags": [
+        "Ollama",
+        "本地运行",
+        "能看图",
+        "能调用工具",
+        "稠密 27B",
+        "混合专家 35B-A3B"
+      ],
+      "install": {
+        "runtime": "ollama",
+        "steps": [
+          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
+          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
+          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。",
+          "接入后到“设置 → 模型排班”把它排成导演、执行或看图看片。"
+        ]
+      },
+      "caps": {
+        "vision": true,
+        "tools": true
+      },
+      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和 vision / tools 能力标记；参数量（含“总 35B、激活 3B”）、专家数、上下文与能看图取自 Hugging Face 官方模型卡与接口（Qwen/Qwen3.6-27B、Qwen/Qwen3.6-35B-A3B）；许可取自官方 LICENSE 链接。显存要求官方页面没写，以官方页面为准。",
+      "variants": [],
+      "pulls": [
+        {
+          "id": "27b-q4",
+          "name": "27B · 4 位",
+          "tag": "qwen3.6:27b-q4_K_M",
+          "size": "17GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "recommended": true
+        },
+        {
+          "id": "27b-q8",
+          "name": "27B · 8 位",
+          "tag": "qwen3.6:27b-q8_0",
+          "size": "30GB",
+          "context": "256K",
+          "quant": "8 位（q8_0）"
+        },
+        {
+          "id": "35b-a3b-q4",
+          "name": "35B-A3B · 4 位",
+          "tag": "qwen3.6:35b-a3b-q4_K_M",
+          "size": "24GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "summary": "混合专家：总 35B，每个词激活约 3B"
+        },
+        {
+          "id": "35b-a3b-q8",
+          "name": "35B-A3B · 8 位",
+          "tag": "qwen3.6:35b-a3b-q8_0",
+          "size": "39GB",
+          "context": "256K",
+          "quant": "8 位（q8_0）"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "ollama-qwen3.5",
+      "kind": "chat",
+      "name": "Qwen3.5（通义千问）· 2B / 4B / 9B",
+      "summary": "通义千问 3.5 的 2B / 4B / 9B 三档，能看图、能调用工具，显存小的电脑也能跑；用 Ollama 在本机跑。",
+      "description": "Qwen3.5 是能看图的多模态模型系列（官方模型卡：带视觉编码器的因果语言模型，原生上下文 262,144）。Hugging Face 接口查到的参数总数：2B 约 2.3B、4B 约 4.7B、9B 约 9.7B（含视觉部分）。\n这里只列小档，给显存小的电脑用；27B 和 35B-A3B 请用更新的 Qwen3.6 或 Qwen3.8（同样大小、同样用 Ollama 跑）。\n能看图、能调用工具：在本应用里导演、执行、看图看片都能排。显存要求官方页面没写，以官方页面为准。",
+      "version": "2",
+      "publisher": "Qwen（通义千问）",
+      "source": {
+        "name": "Ollama 模型库 · qwen3.5",
+        "url": "https://ollama.com/library/qwen3.5"
+      },
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+      },
+      "homepage": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/ollama-qwen3.5.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
+      "tags": [
+        "Ollama",
+        "本地运行",
+        "能看图",
+        "能调用工具",
+        "小显存"
+      ],
+      "install": {
+        "runtime": "ollama",
+        "steps": [
+          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
+          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
+          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。",
+          "接入后到“设置 → 模型排班”把它排成导演、执行或看图看片。"
+        ]
+      },
+      "caps": {
+        "vision": true,
+        "tools": true
+      },
+      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和 vision / tools 能力标记；参数量、上下文与能看图取自 Hugging Face 官方模型卡与接口（Qwen/Qwen3.5-2B、4B、9B）；许可取自模型页标签。显存要求官方页面没写，以官方页面为准。",
+      "variants": [],
+      "pulls": [
+        {
+          "id": "2b-q4",
+          "name": "2B · 4 位",
+          "tag": "qwen3.5:2b-q4_K_M",
+          "size": "1.9GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）"
+        },
+        {
+          "id": "4b-q4",
+          "name": "4B · 4 位",
+          "tag": "qwen3.5:4b-q4_K_M",
+          "size": "3.3GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）"
+        },
+        {
+          "id": "9b-q4",
+          "name": "9B · 4 位",
+          "tag": "qwen3.5:9b-q4_K_M",
+          "size": "6.6GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "recommended": true
+        },
+        {
+          "id": "9b-q8",
+          "name": "9B · 8 位",
+          "tag": "qwen3.5:9b-q8_0",
+          "size": "10GB",
+          "context": "256K",
+          "quant": "8 位（q8_0）"
+        }
+      ]
+    },
+    {
+      "id": "ollama-gemma4",
+      "kind": "chat",
+      "name": "Gemma 4（Google）",
+      "summary": "Google 的开源多模态模型，E2B / E4B / 12B / 26B-A4B 混合专家 / 31B，能看图、能调用工具；Google 官方给了各档显存表。",
+      "description": "Gemma 4 五档（官方模型卡）：E2B、E4B（“E”指有效参数，含嵌入共约 5.1B / 8B）、12B、26B A4B（混合专家：总 25.2B、激活 3.8B）、31B（稠密 30.7B）。所有档都能看图、原生支持函数调用；E2B / E4B 上下文 128K，其余 256K。\n显存（Google 官方表，只算加载权重，不含上下文）：4 位约 2.9 / 4.5 / 6.7 / 14.4 / 17.5GB，8 位约 5.7 / 8.9 / 13.4 / 28.8 / 34.9GB，16 位约 11.4 / 17.9 / 26.7 / 57.7 / 69.9GB（依次为 E2B / E4B / 12B / 26B A4B / 31B）。\n能看图、能调用工具：在本应用里导演、执行、看图看片都能排。",
+      "version": "2",
+      "publisher": "Google DeepMind",
+      "source": {
+        "name": "Ollama 模型库 · gemma4",
+        "url": "https://ollama.com/library/gemma4"
+      },
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://ai.google.dev/gemma/docs/gemma_4_license"
+      },
+      "homepage": "https://ai.google.dev/gemma/docs/core",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/ollama-gemma4.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
+      "tags": [
+        "Ollama",
+        "本地运行",
+        "能看图",
+        "能调用工具",
+        "混合专家 26B-A4B",
+        "官方显存表"
+      ],
+      "install": {
+        "runtime": "ollama",
+        "steps": [
+          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
+          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
+          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。",
+          "接入后到“设置 → 模型排班”把它排成导演、执行或看图看片。"
+        ]
+      },
+      "caps": {
+        "vision": true,
+        "tools": true
+      },
+      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和 vision / tools 能力标记；参数量、上下文、能看图与函数调用取自 Hugging Face 官方模型卡（google/gemma-4-31B-it）；显存取自 Google 官方文档 https://ai.google.dev/gemma/docs/core 的“Gemma 4 Inference Memory Requirements”表；许可取自官方许可页。",
+      "variants": [],
+      "pulls": [
+        {
+          "id": "e2b",
+          "name": "E2B · 4 位",
+          "tag": "gemma4:e2b-it-q4_K_M",
+          "size": "4.6GB",
+          "context": "128K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "约 2.9GB（Google 官方表 4 位档，只算权重）"
+        },
+        {
+          "id": "e4b",
+          "name": "E4B · 4 位",
+          "tag": "gemma4:e4b-it-q4_K_M",
+          "size": "6.6GB",
+          "context": "128K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "约 4.5GB（Google 官方表 4 位档，只算权重）"
+        },
+        {
+          "id": "12b",
+          "name": "12B · 4 位",
+          "tag": "gemma4:12b-it-q4_K_M",
+          "size": "8.0GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "约 6.7GB（Google 官方表 4 位档，只算权重）",
+          "recommended": true
+        },
+        {
+          "id": "26b",
+          "name": "26B A4B · 4 位",
+          "tag": "gemma4:26b-a4b-it-q4_K_M",
+          "size": "18GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "约 14.4GB（Google 官方表 4 位档，只算权重）",
+          "summary": "混合专家：总 25.2B，激活 3.8B"
+        },
+        {
+          "id": "31b",
+          "name": "31B · 4 位",
+          "tag": "gemma4:31b-it-q4_K_M",
+          "size": "20GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "约 17.5GB（Google 官方表 4 位档，只算权重）"
+        },
+        {
+          "id": "31b-q8",
+          "name": "31B · 8 位",
+          "tag": "gemma4:31b-it-q8_0",
+          "size": "34GB",
+          "context": "256K",
+          "quant": "8 位（q8_0）",
+          "memory": "约 34.9GB（Google 官方表 8 位档，只算权重）"
+        }
+      ]
+    },
+    {
+      "id": "ollama-muse-glimmer",
+      "kind": "chat",
+      "name": "Muse Glimmer 30B（Meta）",
+      "summary": "Meta 2026 年 8 月发布的开源模型，30B 稠密，能看图、能调用工具，官方说 4 位版面向 24GB / 32GB 显存；用 Ollama 在本机跑。",
+      "description": "Meta Superintelligence Lab 发布（Hugging Face 上的认证组织 meta-models，“Meta Inc.”）。官方模型卡：约 29.6B 参数（含约 1.8B 的视觉编码器），上下文 131,072 以上，输入文字和图片、输出文字，专门为工具调用、长任务和出错后重试调过。\nMeta 上一代能看图的 Llama 4 Scout 总参数约 109B，超过 70B，所以这里收的是它。\n显存（官方表）：全精度目标硬件 64GB 显存；两种约 4 位的量化分别面向 32GB 和 24GB 显存。\n能看图、能调用工具：在本应用里导演、执行、看图看片都能排。",
+      "version": "1",
+      "publisher": "Meta",
+      "source": {
+        "name": "Ollama 模型库 · muse-glimmer",
+        "url": "https://ollama.com/library/muse-glimmer"
+      },
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+        "commercial": "Apache 2.0 许可；Meta 另附了使用政策（模型页的 USAGE_POLICY.md），以官方页面为准。"
+      },
+      "homepage": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/ollama-muse-glimmer.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
+      "tags": [
+        "Ollama",
+        "本地运行",
+        "能看图",
+        "能调用工具",
+        "稠密 30B"
+      ],
+      "install": {
+        "runtime": "ollama",
+        "steps": [
+          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
+          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
+          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。",
+          "接入后到“设置 → 模型排班”把它排成导演、执行或看图看片。"
+        ]
+      },
+      "caps": {
+        "vision": true,
+        "tools": true
+      },
+      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和 vision / tools 能力标记；参数量、视觉编码器、上下文、工具调用与显存表取自 Hugging Face 官方模型卡（meta-models/Muse-Glimmer-30B，组织为认证的 Meta Inc.）；许可取自模型页。",
+      "variants": [],
+      "pulls": [
+        {
+          "id": "30b-q4",
+          "name": "30B · 4 位",
+          "tag": "muse-glimmer:30b-q4_K_M",
+          "size": "18GB",
+          "context": "128K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "官方：约 4 位的量化面向 24GB / 32GB 显存",
+          "recommended": true
+        },
+        {
+          "id": "30b-q8",
+          "name": "30B · 8 位",
+          "tag": "muse-glimmer:30b-q8_0",
+          "size": "31GB",
+          "context": "128K",
+          "quant": "8 位（q8_0）"
+        },
+        {
+          "id": "30b-bf16",
+          "name": "30B · 16 位",
+          "tag": "muse-glimmer:30b-bf16",
+          "size": "57GB",
+          "context": "128K",
+          "quant": "16 位（bf16，不量化）",
+          "memory": "官方：全精度目标硬件 64GB 显存"
+        }
+      ]
+    },
+    {
+      "id": "ollama-ministral-3",
+      "kind": "chat",
+      "name": "Ministral 3（Mistral AI）· 3B / 8B / 14B",
+      "summary": "Mistral AI 面向边缘设备的小模型，3B / 8B / 14B，能看图、能调用工具；用 Ollama 在本机跑。",
+      "description": "Ministral 3 系列（2512 版）官方模型卡：14B 由 13.5B 语言模型加 0.4B 视觉编码器组成（8B：8.4B + 0.4B；3B：3.4B + 0.4B），原生函数调用与 JSON 输出，上下文 256K。\n显存（官方说法）：FP8 下 14B 能放进 24GB 显存、8B 12GB、3B 8GB，再量化可以更少。\nMistral 更新的 Mistral Small 4（119B）、Mistral Medium 3.5（128B）都超过 70B，没有收。\n能看图、能调用工具：在本应用里导演、执行、看图看片都能排。",
+      "version": "1",
+      "publisher": "Mistral AI",
+      "source": {
+        "name": "Ollama 模型库 · ministral-3",
+        "url": "https://ollama.com/library/ministral-3"
+      },
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512"
+      },
+      "homepage": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/ollama-ministral-3.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
+      "tags": [
+        "Ollama",
+        "本地运行",
+        "能看图",
+        "能调用工具",
+        "小显存"
+      ],
+      "install": {
+        "runtime": "ollama",
+        "steps": [
+          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
+          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
+          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。",
+          "接入后到“设置 → 模型排班”把它排成导演、执行或看图看片。"
+        ]
+      },
+      "caps": {
+        "vision": true,
+        "tools": true
+      },
+      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和 vision / tools 能力标记；参数构成、上下文、函数调用与 FP8 显存说法取自 Hugging Face 官方模型卡（mistralai/Ministral-3-3B / 8B / 14B-Instruct-2512）；许可取自模型页标签。",
+      "variants": [],
+      "pulls": [
+        {
+          "id": "3b-q4",
+          "name": "3B · 4 位",
+          "tag": "ministral-3:3b-instruct-2512-q4_K_M",
+          "size": "3.0GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "官方：FP8 下能放进 8GB 显存，再量化更少"
+        },
+        {
+          "id": "8b-q4",
+          "name": "8B · 4 位",
+          "tag": "ministral-3:8b-instruct-2512-q4_K_M",
+          "size": "6.0GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "官方：FP8 下能放进 12GB 显存，再量化更少",
+          "recommended": true
+        },
+        {
+          "id": "14b-q4",
+          "name": "14B · 4 位",
+          "tag": "ministral-3:14b-instruct-2512-q4_K_M",
+          "size": "9.1GB",
+          "context": "256K",
+          "quant": "4 位（q4_K_M）",
+          "memory": "官方：FP8 下能放进 24GB 显存，再量化更少"
+        },
+        {
+          "id": "14b-q8",
+          "name": "14B · 8 位",
+          "tag": "ministral-3:14b-instruct-2512-q8_0",
+          "size": "15GB",
+          "context": "256K",
+          "quant": "8 位（q8_0）",
+          "memory": "官方：FP8 下能放进 24GB 显存"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-glm-4.6v-flash",
+      "kind": "chat",
+      "name": "GLM-4.6V-Flash（智谱）",
+      "summary": "智谱 GLM-4.6V 系列的 9B 轻量版，能看图、原生函数调用；Ollama 模型库没有，用 llama.cpp 跑 Hugging Face 上的 GGUF。",
+      "description": "官方模型卡：GLM-4.6V 系列分 106B 的 GLM-4.6V 和 9B 的 GLM-4.6V-Flash（面向本地部署与低延迟），训练上下文 128K，首次加入原生函数调用。Hugging Face 接口查到 GLM-4.6V-Flash 的参数总数约 10.3B（含视觉部分）。\n智谱 GLM-V 仓库说明 GGUF 权重在 ggml-org 的合集里，这里用的就是 ggml-org/GLM-4.6V-Flash-GGUF（从官方权重转换）。用 llama.cpp 的 llama-server 启动，它会自己下载模型和看图组件（mmproj）。\n也可以用 LM Studio 载入同一份 GGUF，或用 vLLM / SGLang 跑官方权重（版本要求见官方页面），接入后把地址改成那个服务的地址。\n智谱更新的 GLM-5.3-Flash 也能看图，但总参数约 321B，超过 70B，没有收。显存要求官方页面没写，以官方页面为准。\n能看图、能调用工具：在本应用里导演、执行、看图看片都能排。",
+      "version": "1",
+      "publisher": "智谱（Z.ai）",
+      "source": {
+        "name": "Hugging Face · ggml-org/GLM-4.6V-Flash-GGUF",
+        "url": "https://huggingface.co/ggml-org/GLM-4.6V-Flash-GGUF"
+      },
+      "license": {
+        "name": "MIT",
+        "url": "https://huggingface.co/zai-org/GLM-4.6V-Flash"
+      },
+      "homepage": "https://huggingface.co/zai-org/GLM-4.6V-Flash",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/llamacpp-glm-4.6v-flash.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
+      "tags": [
+        "llama.cpp",
+        "GGUF",
+        "本地运行",
+        "能看图",
+        "能调用工具"
+      ],
+      "install": {
+        "runtime": "llamacpp",
+        "steps": [
+          "先在要跑它的电脑上装好 llama.cpp（https://github.com/ggml-org/llama.cpp ，官方提供安装脚本和预编译包）。",
+          "在那台电脑的终端里执行上面复制的启动命令：llama-server 会从 Hugging Face 下载模型文件和看图组件，下载完就在 127.0.0.1:9931 提供 OpenAI 兼容接口；终端窗口要一直开着。",
+          "本机跑的：点那一档的“接入”，应用按 http://127.0.0.1:9931/v1 建好模型，不用密钥；用 LM Studio、vLLM 或跑在服务器上的，接入后把地址改成那个服务的地址。",
+          "接入后到“设置 → 模型排班”把它排成导演、执行或看图看片。"
+        ]
+      },
+      "caps": {
+        "vision": true,
+        "tools": true
+      },
+      "verified": "2026-11-27 文件名、字节数与 SHA-256 取自 Hugging Face 接口（ggml-org/GLM-4.6V-Flash-GGUF）；参数量、上下文、函数调用与许可取自官方模型卡（zai-org/GLM-4.6V-Flash）与 GLM-V 官方仓库；启动命令的写法（-hf 仓库:量化档、自动下载 mmproj、--port）取自 llama.cpp 官方文档。Ollama 模型库没有这个模型。显存要求官方页面没写，以官方页面为准。",
+      "variants": [],
+      "pulls": [
+        {
+          "id": "q4",
+          "name": "9B · 4 位",
+          "tag": "ggml-org/GLM-4.6V-Flash-GGUF:Q4_K_M",
+          "context": "128K",
+          "quant": "4 位（Q4_K_M）",
+          "recommended": true,
+          "files": [
+            {
+              "name": "GLM-4.6V-Flash-Q4_K_M.gguf",
+              "dir": "",
+              "hf": {
+                "repo": "ggml-org/GLM-4.6V-Flash-GGUF",
+                "path": "GLM-4.6V-Flash-Q4_K_M.gguf"
+              },
+              "bytes": 6166577888,
+              "sha256": "10910372ab8a31a11b46d34cc54b1e8ff275e893c3d8787008497d000ac0e4e6"
+            },
+            {
+              "name": "mmproj-GLM-4.6V-Flash-Q8_0.gguf",
+              "dir": "",
+              "hf": {
+                "repo": "ggml-org/GLM-4.6V-Flash-GGUF",
+                "path": "mmproj-GLM-4.6V-Flash-Q8_0.gguf"
+              },
+              "bytes": 980055680,
+              "sha256": "5d3af471d3a52020278528480f44b608592b42584e2e65828b40bc8851b653ac"
+            }
+          ]
+        },
+        {
+          "id": "q8",
+          "name": "9B · 8 位",
+          "tag": "ggml-org/GLM-4.6V-Flash-GGUF:Q8_0",
+          "context": "128K",
+          "quant": "8 位（Q8_0）",
+          "files": [
+            {
+              "name": "GLM-4.6V-Flash-Q8_0.gguf",
+              "dir": "",
+              "hf": {
+                "repo": "ggml-org/GLM-4.6V-Flash-GGUF",
+                "path": "GLM-4.6V-Flash-Q8_0.gguf"
+              },
+              "bytes": 9999614816,
+              "sha256": "0ef55fddc7ae35b64b795e35ec3c2230266bb9448dfed0e45f6f55e0398ed97c"
+            },
+            {
+              "name": "mmproj-GLM-4.6V-Flash-Q8_0.gguf",
+              "dir": "",
+              "hf": {
+                "repo": "ggml-org/GLM-4.6V-Flash-GGUF",
+                "path": "mmproj-GLM-4.6V-Flash-Q8_0.gguf"
+              },
+              "bytes": 980055680,
+              "sha256": "5d3af471d3a52020278528480f44b608592b42584e2e65828b40bc8851b653ac"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "api-openai-chat",
       "kind": "chat",
@@ -19,7 +638,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-openai-chat.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -42,7 +667,10 @@
       },
       "verified": "2026-11-27 对照应用内置的接入预设（预设本身 2026-11-15 按官方文档核对）；预设里的模型名、能力与限制见“接入”后的模型列表。",
       "variants": [],
-      "featured": true
+      "caps": {
+        "vision": true,
+        "tools": true
+      }
     },
     {
       "id": "api-anthropic-chat",
@@ -60,7 +688,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://platform.claude.com/docs/en/api/messages/create",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-anthropic-chat.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -82,242 +716,10 @@
       },
       "verified": "2026-11-27 对照应用内置的接入预设（预设本身 2026-11-15 按官方文档核对）；预设里的模型名、能力与限制见“接入”后的模型列表。",
       "variants": [],
-      "featured": true
-    },
-    {
-      "id": "ollama-qwen3-vl",
-      "kind": "chat",
-      "name": "Qwen3-VL（通义千问视觉）",
-      "summary": "通义千问的看图模型，2B 到 32B 五档，用 Ollama 在本机跑。",
-      "description": "Qwen 系列的视觉语言模型，能看图、能调用工具，上下文 256K。小档适合显存小的电脑，大档看图更准。",
-      "version": "1",
-      "publisher": "Qwen3-VL（通义千问视觉）",
-      "source": {
-        "name": "Ollama 模型库 · qwen3-vl",
-        "url": "https://ollama.com/library/qwen3-vl"
-      },
-      "license": {
-        "name": "Apache-2.0",
-        "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
-      },
-      "homepage": "https://ollama.com/library/qwen3-vl",
-      "images": [],
-      "tags": [
-        "Ollama",
-        "能看图",
-        "能调用工具",
-        "本地运行"
-      ],
-      "install": {
-        "runtime": "ollama",
-        "steps": [
-          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
-          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
-          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。"
-        ]
-      },
       "caps": {
         "vision": true,
         "tools": true
-      },
-      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和“vision / tools”能力标记；许可取自 Hugging Face 官方模型页。显存要求页面上没写，以官方页面为准。",
-      "variants": [],
-      "pulls": [
-        {
-          "id": "2b",
-          "name": "2B",
-          "tag": "qwen3-vl:2b",
-          "size": "1.9GB",
-          "context": "256K"
-        },
-        {
-          "id": "4b",
-          "name": "4B",
-          "tag": "qwen3-vl:4b",
-          "size": "3.3GB",
-          "context": "256K"
-        },
-        {
-          "id": "8b",
-          "name": "8B",
-          "tag": "qwen3-vl:8b",
-          "size": "6.2GB",
-          "context": "256K",
-          "recommended": true,
-          "summary": "Ollama 默认的一档（latest）"
-        },
-        {
-          "id": "30b",
-          "name": "30B",
-          "tag": "qwen3-vl:30b",
-          "size": "20GB",
-          "context": "256K"
-        },
-        {
-          "id": "32b",
-          "name": "32B",
-          "tag": "qwen3-vl:32b",
-          "size": "21GB",
-          "context": "256K"
-        }
-      ],
-      "featured": true
-    },
-    {
-      "id": "ollama-gemma4",
-      "kind": "chat",
-      "name": "Gemma 4（Google）",
-      "summary": "Google 的开源多模态模型，E2B 到 31B 五档，用 Ollama 在本机跑。",
-      "description": "Gemma 4 能看图、能调用工具；E2B / E4B 两档上下文 128K，其余 256K。",
-      "version": "1",
-      "publisher": "Gemma",
-      "source": {
-        "name": "Ollama 模型库 · gemma4",
-        "url": "https://ollama.com/library/gemma4"
-      },
-      "license": {
-        "name": "Apache-2.0",
-        "url": "https://huggingface.co/google/gemma-4-12B-it"
-      },
-      "homepage": "https://ollama.com/library/gemma4",
-      "images": [],
-      "tags": [
-        "Ollama",
-        "能看图",
-        "能调用工具",
-        "本地运行"
-      ],
-      "install": {
-        "runtime": "ollama",
-        "steps": [
-          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
-          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
-          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。"
-        ]
-      },
-      "caps": {
-        "vision": true,
-        "tools": true
-      },
-      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和“vision / tools”能力标记；许可取自 Hugging Face 官方模型页。显存要求页面上没写，以官方页面为准。",
-      "variants": [],
-      "pulls": [
-        {
-          "id": "e2b",
-          "name": "E2B",
-          "tag": "gemma4:e2b",
-          "size": "4.6GB",
-          "context": "128K"
-        },
-        {
-          "id": "e4b",
-          "name": "E4B",
-          "tag": "gemma4:e4b",
-          "size": "6.6GB",
-          "context": "128K",
-          "summary": "Ollama 默认的一档（latest）"
-        },
-        {
-          "id": "12b",
-          "name": "12B",
-          "tag": "gemma4:12b",
-          "size": "7.7GB",
-          "context": "256K",
-          "recommended": true
-        },
-        {
-          "id": "26b",
-          "name": "26B",
-          "tag": "gemma4:26b",
-          "size": "16GB",
-          "context": "256K"
-        },
-        {
-          "id": "31b",
-          "name": "31B",
-          "tag": "gemma4:31b",
-          "size": "19GB",
-          "context": "256K"
-        }
-      ]
-    },
-    {
-      "id": "ollama-qwen3.5",
-      "kind": "chat",
-      "name": "Qwen3.5（通义千问）",
-      "summary": "通义千问 3.5 多模态模型，2B 到 35B 五档，用 Ollama 在本机跑。",
-      "description": "Qwen3.5 是能看图的多模态模型，能调用工具，上下文 256K。",
-      "version": "1",
-      "publisher": "Qwen3.5（通义千问）",
-      "source": {
-        "name": "Ollama 模型库 · qwen3.5",
-        "url": "https://ollama.com/library/qwen3.5"
-      },
-      "license": {
-        "name": "Apache-2.0",
-        "url": "https://huggingface.co/Qwen/Qwen3.5-9B"
-      },
-      "homepage": "https://ollama.com/library/qwen3.5",
-      "images": [],
-      "tags": [
-        "Ollama",
-        "能看图",
-        "能调用工具",
-        "本地运行"
-      ],
-      "install": {
-        "runtime": "ollama",
-        "steps": [
-          "先在要跑它的电脑上装好 Ollama（https://ollama.com/download）。",
-          "在那台电脑的终端里执行上面复制的拉取命令，等它下载完。",
-          "本机跑的：点那一档的“接入”，应用按 Ollama 的 OpenAI 兼容地址 http://127.0.0.1:11434/v1 建好模型，不用密钥；跑在服务器上的，接入后把地址改成那台服务器的地址。"
-        ]
-      },
-      "caps": {
-        "vision": true,
-        "tools": true
-      },
-      "verified": "2026-11-27 在 Ollama 模型库页面核对了各档名字、大小、上下文长度和“vision / tools”能力标记；许可取自 Hugging Face 官方模型页。显存要求页面上没写，以官方页面为准。",
-      "variants": [],
-      "pulls": [
-        {
-          "id": "2b",
-          "name": "2B",
-          "tag": "qwen3.5:2b",
-          "size": "2.7GB",
-          "context": "256K"
-        },
-        {
-          "id": "4b",
-          "name": "4B",
-          "tag": "qwen3.5:4b",
-          "size": "3.3GB",
-          "context": "256K"
-        },
-        {
-          "id": "9b",
-          "name": "9B",
-          "tag": "qwen3.5:9b",
-          "size": "6.6GB",
-          "context": "256K",
-          "recommended": true,
-          "summary": "Ollama 默认的一档（latest）"
-        },
-        {
-          "id": "27b",
-          "name": "27B",
-          "tag": "qwen3.5:27b",
-          "size": "17GB",
-          "context": "256K"
-        },
-        {
-          "id": "35b",
-          "name": "35B",
-          "tag": "qwen3.5:35b",
-          "size": "22GB",
-          "context": "256K"
-        }
-      ]
+      }
     },
     {
       "id": "api-openai-image",
@@ -335,7 +737,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-openai-image.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -374,7 +782,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-minimax-image.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -413,7 +827,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://www.volcengine.com/docs/82379/1520757",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-ark-image.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -781,7 +1201,13 @@
     },
     {
       "version": "1",
-      "images": [],
+      "images": [
+        {
+          "url": "https://huggingface.co/lightx2v/Qwen-Image-2.1-Lightning/resolve/main/assets/t2i/03/lightning_4step.png",
+          "source": "https://huggingface.co/lightx2v/Qwen-Image-2.1-Lightning",
+          "caption": "作者模型卡里的 4 步出图示例"
+        }
+      ],
       "id": "qwen-image-2.1-lightning",
       "kind": "image",
       "name": "Qwen Image 2.1 Lightning 4 步 LoRA",
@@ -869,7 +1295,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-minimax-video.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -909,7 +1341,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://www.volcengine.com/docs/82379/1520757",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-ark-video.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -948,7 +1386,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://docs.fal.ai/model-endpoints/queue",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-fal-video.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -987,7 +1431,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://app.klingai.com/global/dev/document-api/api/video/3-0-omni",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-kling-video.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -1026,7 +1476,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://help.aliyun.com/zh/model-studio/image-to-video-general-api-reference",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-dashscope-video.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -1065,7 +1521,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://docs.dev.runwayml.com/",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-runway-video.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -2861,7 +3323,13 @@
     },
     {
       "version": "1",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/minimax-h3-ref2v-turbo-lora.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "id": "minimax-h3-ref2v-turbo-lora",
       "kind": "video",
       "name": "MiniMax H3 参考生视频 4 步加速 LoRA",
@@ -2936,7 +3404,13 @@
     },
     {
       "version": "1",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/minimax-h3-fl2v-turbo-lora.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "id": "minimax-h3-fl2v-turbo-lora",
       "kind": "video",
       "name": "MiniMax H3 首尾帧加速 LoRA（8 步 / 4 步）",
@@ -3054,7 +3528,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://platform.minimax.io/docs/api-reference/video-generation-v2-create",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-minimax-tts.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -3093,7 +3573,13 @@
         "name": "以服务商的服务条款为准"
       },
       "homepage": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/api-openai-audio.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "云端接口",
         "按量计费"
@@ -3134,7 +3620,13 @@
         "commercial": "ACE-Step 官方仓库标的是 MIT 许可（Comfy-Org 的打包仓库标 Apache-2.0），都允许商用；生成内容的版权问题以官方说明为准。"
       },
       "homepage": "https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1-5",
-      "images": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/ace-step-1.5.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ],
       "tags": [
         "配乐",
         "歌曲",
@@ -3325,7 +3817,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-one-pager.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-scene-breakdown",
@@ -3351,7 +3850,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-scene-breakdown.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-causality-check",
@@ -3377,7 +3883,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-causality-check.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-cold-read",
@@ -3403,7 +3916,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-cold-read.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-dialogue-polish",
@@ -3429,7 +3949,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-dialogue-polish.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-film-type",
@@ -3455,7 +3982,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-film-type.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-duration-ledger",
@@ -3481,7 +4015,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-duration-ledger.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-scene-intent",
@@ -3507,7 +4048,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-scene-intent.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-coverage",
@@ -3533,7 +4081,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-coverage.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-segment-writing",
@@ -3559,7 +4114,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-segment-writing.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-blocking-memory",
@@ -3585,7 +4147,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-blocking-memory.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-generation-units",
@@ -3611,7 +4180,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-generation-units.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-keyframe-design",
@@ -3637,7 +4213,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-keyframe-design.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-character-continuity",
@@ -3663,7 +4246,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-character-continuity.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-micro-expression",
@@ -3689,7 +4279,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-micro-expression.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-camera-moves",
@@ -3715,7 +4312,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-camera-moves.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-take-review",
@@ -3741,7 +4345,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-take-review.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-retro",
@@ -3767,7 +4378,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-retro.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-pacing-fix",
@@ -3793,7 +4411,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-pacing-fix.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-edit-transitions",
@@ -3819,7 +4444,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-edit-transitions.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-sound-layers",
@@ -3845,7 +4477,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-sound-layers.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-title-cover",
@@ -3871,7 +4510,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-title-cover.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-model-minimax-h3",
@@ -3897,7 +4543,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-model-minimax-h3.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-smile",
@@ -3923,7 +4576,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-smile.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-skin-color",
@@ -3949,7 +4609,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-skin-color.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-hands",
@@ -3975,7 +4642,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-hands.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-plastic-skin",
@@ -4001,7 +4675,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-plastic-skin.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-lookalike-crowd",
@@ -4027,7 +4708,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-lookalike-crowd.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-slow-words",
@@ -4053,7 +4741,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-slow-words.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-midclip-cut",
@@ -4079,7 +4774,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-midclip-cut.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-negation",
@@ -4105,7 +4807,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-negation.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     },
     {
       "id": "skill-risk-speaker-mismatch",
@@ -4131,7 +4840,14 @@
           "应用自带，已经能用：在“设置 → 方法（Skill）”里能看到。"
         ]
       },
-      "variants": []
+      "variants": [],
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/chen-maker999/auteur-market/main/covers/skill-risk-speaker-mismatch.jpg",
+          "source": "https://github.com/chen-maker999/auteur-market",
+          "caption": "AI 生成的示意封面"
+        }
+      ]
     }
   ]
 }
